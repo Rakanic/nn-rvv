@@ -126,7 +126,9 @@ loop_prolog:
 
     // Load first row and compute horizontal convolution.
     vle8.v  vload0, (ap)
+    vsetvli x0, vlen, e16, m4, ta, ma
     vmv.v.x vrow0, bias
+    vsetvli x0, vlen, e8, m2, ta, ma
     vwmacc.vx vrow0, k0, vload0
     vle8.v  vload1, (ap_1)
     vwmacc.vx vrow0, k1, vload1
@@ -147,7 +149,9 @@ loop_prolog:
     add     ap, ap, a_stride
 
     // Load third row and start computing second output row.
+    vsetvli x0, vlen, e16, m4, ta, ma
     vmv.v.x vrow1, bias
+    vsetvli x0, vlen, e8, m2, ta, ma
     vwmacc.vx vrow1, k0, vload0
     vle8.v  vload0, (ap)
     addi    ap_1, ap, 1
@@ -186,7 +190,9 @@ conv_loop:
     vwmacc.vx vrow1, k4, vload1
     vwmacc.vx vrow1, k5, vload2
 
+    vsetvli x0, vlen, e16, m4, ta, ma
     vmv.v.x vrow0, bias
+    vsetvli x0, vlen, e8, m2, ta, ma
     vwmacc.vx vrow0, k0, vload0
     vle8.v  vload0, (ap)
     vwmacc.vx vrow0, k1, vload1
@@ -221,7 +227,9 @@ conv_loop:
 
     vse8.v vrow1, (bp) 
 
+    vsetvli x0, vlen, e16, m4, ta, ma
     vmv.v.x vrow1, bias
+    vsetvli x0, vlen, e8, m2, ta, ma
     vwmacc.vx vrow1, k0, vload0
     vle8.v  vload0, (ap)
     vwmacc.vx vrow1, k1, vload1
